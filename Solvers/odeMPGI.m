@@ -194,10 +194,17 @@ else
 end
 
 
-if Sec < TSPAN(end)
+% End-time tolerance: the loop advances by repeated addition of Sec, which can land
+% within roundoff of TSPAN(end) (above, below or exactly on it). Any segment end
+% within endtol of TSPAN(end) is the last one and is clamped to it; without this an
+% exact landing left a zero-length segment that looped forever (vector TSPAN), and a
+% landing just below added a tiny extra segment.
+endtol = 1e-9 * Sec;
+if Sec < TSPAN(end) - endtol
     lastrunflag = false;
 else
     lastrunflag = true;
+    tend = TSPAN(end);
 end
 
 %% Node/basis setup: reuse options.mgpi (see mgpi_setup) when it was built for the
@@ -323,7 +330,7 @@ while true
             tstart = tend;
             tend = tstart+Sec;
     
-            if tend > TSPAN(end)
+            if tend >= TSPAN(end) - endtol
                 tend = TSPAN(end);
                 lastrunflag = true;
             end
@@ -389,7 +396,7 @@ while true
     tstart = tend;
     tend = tstart+Sec;
     
-    if tend > TSPAN(end)
+    if tend >= TSPAN(end) - endtol
         tend = TSPAN(end);
         lastrunflag = true;
     end
