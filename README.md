@@ -142,8 +142,6 @@ opts = struct('alpha', 0.5, 'N', 16, 'Sec', T/4);
 plot(x(:,1), x(:,2)); axis equal
 ```
 
-> **Known issue.** `odeMPGI` does not return when the last time in `TSPAN` is an exact multiple of `Sec` (for example `linspace(0, T, 41)` with `Sec = T/8`). Until it is fixed, use an end time that is not a multiple of `Sec`.
-
 ### AMGPI API
 
 ```matlab
