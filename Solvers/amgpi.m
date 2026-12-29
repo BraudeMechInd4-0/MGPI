@@ -1,5 +1,5 @@
 function [t, X, info] = amgpi(f, tspan, x0, opts)
-%AMGPI  Adaptive MGPI orbit propagator (Paper 2): Picard iteration on a fixed grid of
+%AMGPI  Discontinuity-aware MGPI orbit propagator (Paper 2): Picard iteration on a fixed grid of
 % segments per orbit, with a per-step error test, automatic choice of N, and detection
 % and cutting of force discontinuities (thrust switches, burns, drag band edges).
 %

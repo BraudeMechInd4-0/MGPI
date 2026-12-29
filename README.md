@@ -23,7 +23,7 @@ MGPI generalises the Modified Picard-Chebyshev Integration (MCPI) method to arbi
 
 **Paper 1** benchmarks MGPI against MCPI on 30 orbital scenarios: 4 circular anchors (LEO×2, MEO, GEO), a 10-orbit eccentricity sweep, an 8-orbit perigee sweep and an 8-orbit inclination sweep. The force model is J2–J6 + drag + SRP + lunar third body. Each orbit is propagated for 30 days (alpha and sensitivity sweeps) or 7 days (full timing sweep), against an ode78 reference at RelTol = AbsTol = 1×10⁻¹³.
 
-**Paper 2** studies when and why MGPI with α = 0.5 (Legendre) beats MCPI (least-squares and interpolating Chebyshev) on real orbit arcs. It also presents the adaptive propagator built on it, **AMGPI**. The study uses the same force model on thousands of natural, continuous-thrust and burn arcs in LEO, MEO, GEO, HEO and hard (low-perigee, highly eccentric) regimes.
+**Paper 2** studies when and why MGPI with α = 0.5 (Legendre) beats MCPI (least-squares and interpolating Chebyshev) on real orbit arcs. It also presents the propagator built on it, **AMGPI**, a discontinuity-aware MGPI. The study uses the same force model on thousands of natural, continuous-thrust and burn arcs in LEO, MEO, GEO, HEO and hard (low-perigee, highly eccentric) regimes.
 
 ---
 
@@ -92,7 +92,7 @@ run setup_matlab_paths
 |------|------|
 | `odeMPGI.m` | MGPI integrator, fixed segments and N (α = 0: MCPI with CGL nodes) |
 | `odeMPCI.m` | MCPI integrator |
-| `amgpi.m` | AMGPI, the adaptive propagator of Paper 2 (see [below](#amgpi-api)) |
+| `amgpi.m` | AMGPI, the discontinuity-aware MGPI propagator of Paper 2 (see [below](#amgpi-api)) |
 | `mgpi_setup.m`, `mgpi_setup_matches.m`, `gegenbauer_precompute.m`, `gegenbauer_eval.m` | Nodes, weights and basis of odeMPGI |
 | `march_arc.m`, `amgpi_local.m`, `amgpi_method.m`, `amgpi_configs.m`, `amgpi_step_tol.m`, `picard_methods.m`, `segments.m`, `coeff_tail.m`, `gap_test.m`, `kink_cut_point.m`, `kw_build.m`, `kw_layout.m` | The AMGPI machinery: the arc marcher (error test, N rule, jump and kink detection, cuts) and its configuration |
 | `orbit_eq_J6_drag_SRP_moon.m` | Force model: J2–J6, drag, SRP, lunar third body |
@@ -211,7 +211,16 @@ run_all_sweeps
 | 3 — Full timing sweep | `sweep_full` | ~6–12 h | `results/full/` |
 | 4 — Figures and tables | `regen_figures` | ~30 min | `results/figures/` |
 
-Other files: `run_sweep_case` (one case), `plot_alpha_sweep`, `plot_sensitivity`, `plot_full`, `get_alpha_colors`.
+### `paper1/` files by role
+
+| Role | Files |
+|------|-------|
+| Pipeline | `run_all_sweeps` (stages 0–3), `regen_figures` (stage 4: all figures, data-point check, processed TikZ) |
+| Benchmark suite and references | `init_benchmark_suite` (the 30 orbits, ode78 reference trajectories) |
+| Sweeps | `sweep_alpha` (α ∈ {0, 0.1, …, 1}, δ = 16, N = 16, all orbits), `sweep_sensitivity` (δ × N × α on LEO-1, MEO-1, HEO-E07, GEO-1), `sweep_full` (δ × N × α timing and accuracy, 7 days), `run_sweep_case` (one orbit, force model, α, δ, N) |
+| Figures and tables | `plot_alpha_sweep`, `plot_sensitivity`, `plot_full`, `get_alpha_colors` (fixed colours per α) |
+| Checks | `test_sweep_alpha` (smoke test on HEO-E07), `sanity_check` (two LEO-1 cases; needs stage 0) |
+| LaTeX post-processing (Python) | `gen_figures_tex.py` (figures section), `make_subplot_tikz.py` (2×2 full-sweep panels) |
 
 ### LaTeX figures
 
@@ -264,7 +273,7 @@ The runtimes come from the logs of the original runs. In those runs interpolatin
 - The physical error floor is 1×10⁻⁸ km wherever one is used. The per-segment analyses write to folders with the suffix `_floor1e8`.
 - The synthetic Test 2 problems keep their machine-precision floor of 1×10⁻¹³.
 - A whole arc counts as "at the reference" when its arc-end error is at most 10 times the difference between the T/4608 and T/9216 references.
-- The adaptive runs use a local tolerance per step: RelTol 1×10⁻⁸ to 1×10⁻¹², AbsTol 1×10⁻¹² km and 1×10⁻¹⁵ km/s.
+- The AMGPI runs use a local tolerance per step: RelTol 1×10⁻⁸ to 1×10⁻¹², AbsTol 1×10⁻¹² km and 1×10⁻¹⁵ km/s.
 
 ### Paper figures and tables
 

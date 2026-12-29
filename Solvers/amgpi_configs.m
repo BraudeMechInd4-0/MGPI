@@ -1,6 +1,6 @@
 function c = amgpi_configs(cellname, Nmin, rule, varargin)
-%AMGPI_CONFIGS  The full adaptive method of plan v3, section 4 ("Adaptive MGPI: the
-% full method", decided 2026-12-07), for one method (study cell) and one N ladder.
+%AMGPI_CONFIGS  The full AMGPI (discontinuity-aware MGPI) method, decided 2026-12-07
+% (plan v3, section 4), for one method (study cell) and one N ladder.
 %
 %   c = amgpi_configs(cellname, Nmin, rule)
 %   c = amgpi_configs(cellname, Nmin, rule, 'name', value, ...)   override any field

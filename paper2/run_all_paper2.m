@@ -20,7 +20,7 @@ function run_all_paper2(parts)
 %             detection, error bounds, jump-test cut-off, kink gap location,
 %             end-error tables                                                (~12 h + tables)
 %   refcheck  per-segment self-check of the reference, derived-result check   (~25 min)
-%   weekend   the arc-level runs of the adaptive propagator with the local
+%   weekend   the arc-level runs of AMGPI with the local
 %             tolerance (14-day arcs, main comparison, ablation, burn sweep),
 %             with their tables and ledgers                                  (~35 h)
 %   analysis  arc-level result tables (Part II and III), ablation cut

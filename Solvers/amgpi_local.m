@@ -1,5 +1,5 @@
 function c = amgpi_local(lt, cellname, nmin)
-%AMGPI_LOCAL  The adaptive method (amgpi_method) with the local tolerance of
+%AMGPI_LOCAL  The AMGPI method (amgpi_method) with the local tolerance of
 % 2026-12-17 (cfg.tolmode "local"; march_arc): a standard per-step tolerance,
 % independent of the arc length, as ode89.
 %
