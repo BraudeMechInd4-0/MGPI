@@ -28,6 +28,7 @@ opts.Sec     = orb.T_orbital / delta;
 opts.AbsTol  = 1e-9;
 opts.RelTol  = 1e-6;
 opts.maxIter = 2000;
+opts.StopTest = 'strict';   % Paper 1's Picard stop test (tight on purpose; see odeMPGI and README)
 
 t_tic = tic;
 try
