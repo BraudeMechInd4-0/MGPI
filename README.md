@@ -1,14 +1,16 @@
 # MGPI — Modified Gauss-Picard Integration
 
+
 > Companion code for two papers:
 >
-> **Paper 1.** E. Denenberg, **"Legendre Basis Functions Improve Picard Iteration Accuracy for Highly Eccentric Orbit Propagation"**  
-> *AIAA Journal of Guidance, Control, and Dynamics* (submitted June 2026). Code: [`paper1/`](#paper-1-the-benchmark).
+> **Paper 1.** E. Denenberg, **"Modified Gegenbauer–Picard Iteration for Highly Eccentric Orbit Propagation"**  
+> *AIAA Journal of Guidance, Control, and Dynamics* (accepted Nov 2026). Code: [`paper1/`](#paper-1-the-benchmark).
 >
 > **Paper 2.** E. Denenberg, **"[TITLE — to be filled in]"**  
 > *[JOURNAL / STATUS — to be filled in]*. Code: [`paper2/`](#paper-2).
 >
 > The integrators and the force model both papers use are in [`Solvers/`](#solvers).
+
 
 ---
 
@@ -49,13 +51,14 @@ MGPI/
 
 Download each library and edit the path variables in `setup_matlab_paths.m` to point to your copies.
 
-| Library | Where to get it | Needed by | What it is used for |
-|---------|----------------|-----------|---------------------|
-| **OPQ** (Gautschi) | https://people.math.ethz.ch/~waldvoge/Programs/Gautschi/ | Solvers, Paper 1, Paper 2 | Orthogonal polynomial recurrences and Gauss-Lobatto nodes for GGL collocation |
-| **Vallado's Astrodynamics Library** | Clone `https://github.com/CelesTrak/fundamentals-of-astrodynamics` and sparse-checkout `software/matlab/` | Paper 1 | `getgravc` (WGS-84 constants), `ode78` (reference integrator) |
-| **matlab2tikz** | Clone `https://github.com/matlab2tikz/matlab2tikz` | Paper 1, Paper 2 | Export figures to PGFPlots/TikZ |
-| **table2latex** | MATLAB File Exchange, *"table2latex"* | Paper 1, Paper 2 | Export tables to LaTeX `tabular` |
-| **maxdistcolor** | MATLAB File Exchange, *"maxdistcolor"* (S. Cobeldick) | Paper 1 | Distinct colours for the α-sweep figures |
+| Library | Where to get it | What it is used for |
+|---------|----------------|---------------------|
+| **Vallado's Astrodynamics Library** | Clone `https://github.com/CelesTrak/fundamentals-of-astrodynamics` and sparse-checkout `software/matlab/` | `getgravc` (WGS-84 constants), `ode78` (reference integrator) |
+| **OPQ** (Gautschi) | Download from `https://purr.purdue.edu/publications/1582/1` | Orthogonal polynomial recurrence + Gauss-Lobatto quadrature nodes for GGL collocation |
+| **matlab2tikz** | Clone `https://github.com/matlab2tikz/matlab2tikz` | Export MATLAB figures to PGFPlots/TikZ |
+| **table2latex** | Search MATLAB File Exchange for *"table2latex"* | Export MATLAB tables to LaTeX `tabular` |
+| **maxdistcolor** | Search MATLAB File Exchange for *"maxdistcolor"* (S. Cobeldick) | Perceptually maximally distinct color palette for α-sweep figures |
+
 
 Sparse checkout of Vallado's library:
 
