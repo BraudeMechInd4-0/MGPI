@@ -1,8 +1,8 @@
 # MGPI — Modified Gauss-Picard Integration
 
 > Companion code for:  
-> E. Denenberg, **"Legendre Basis Functions Improve Picard Iteration Accuracy for Highly Eccentric Orbit Propagation"**  
-> *AIAA Journal of Guidance, Control, and Dynamics* (submitted June 2026)
+> E. Denenberg, **"Modified Gegenbauer–Picard Iteration for Highly Eccentric Orbit Propagation"**  
+> *AIAA Journal of Guidance, Control, and Dynamics* (accepted Nov 2026)
 
 ---
 
@@ -39,7 +39,7 @@ Edit `setup_matlab_paths.m` to point MATLAB to each one.
 | Library | Where to get it | What it is used for |
 |---------|----------------|---------------------|
 | **Vallado's Astrodynamics Library** | Clone `https://github.com/CelesTrak/fundamentals-of-astrodynamics` and sparse-checkout `software/matlab/` | `getgravc` (WGS-84 constants), `ode78` (reference integrator) |
-| **OPQ** (Gautschi) | Download from https://purr.purdue.edu/publications/1582/1 | Orthogonal polynomial recurrence + Gauss-Lobatto quadrature nodes for GGL collocation |
+| **OPQ** (Gautschi) | Download from `https://purr.purdue.edu/publications/1582/1` | Orthogonal polynomial recurrence + Gauss-Lobatto quadrature nodes for GGL collocation |
 | **matlab2tikz** | Clone `https://github.com/matlab2tikz/matlab2tikz` | Export MATLAB figures to PGFPlots/TikZ |
 | **table2latex** | Search MATLAB File Exchange for *"table2latex"* | Export MATLAB tables to LaTeX `tabular` |
 | **maxdistcolor** | Search MATLAB File Exchange for *"maxdistcolor"* (S. Cobeldick) | Perceptually maximally distinct color palette for α-sweep figures |
